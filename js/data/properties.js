@@ -1,4 +1,3 @@
-// Fictional demonstration records for the Scalla student housing prototype.
 export const properties = [
   {
     id: "prop-001",

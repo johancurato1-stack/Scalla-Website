@@ -61,9 +61,7 @@ export function createPropertyCard(property, isNestedPage = false) {
         "scalla.navUnderlineTarget",
         destination.pathname + destination.search,
       );
-    } catch {
-      // Preserve card navigation if session storage is unavailable.
-    }
+    } catch {}
   });
   return card;
 }

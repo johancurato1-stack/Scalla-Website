@@ -515,12 +515,18 @@ html.nav-entry-from-link
     bottom: 20px;
   }
 }
+
 @media (max-width: 520px) {
   .site-header {
     padding-inline: 16px;
   }
   .login-link {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
     padding: 5px 10px;
+    white-space: nowrap;
   }
   .login-link > span:last-child {
     display: none;

@@ -33,9 +33,7 @@ export function initializeNavbar() {
           "scalla.navUnderlineTarget",
           destination.pathname + destination.search,
         );
-      } catch {
-        // Keep navigation functional if session storage is unavailable.
-      }
+      } catch {}
     });
   });
 

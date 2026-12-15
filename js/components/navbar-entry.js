@@ -7,6 +7,4 @@ try {
   if (target === window.location.pathname + window.location.search) {
     document.documentElement.classList.add("nav-entry-from-link");
   }
-} catch {
-  // Default CSS behavior applies if session storage is unavailable.
-}
+} catch {}

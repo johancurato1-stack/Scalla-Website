@@ -18,8 +18,14 @@ const nearSection = nearRail.closest(".listing-section");
 const resultsSection = document.querySelector("#results-section");
 const resultsRail = document.querySelector("#results-properties");
 const resultsTitle = document.querySelector("#results-title");
-const filters = { budget: "any", amenities: new Set(), gender: "any", status: "any" };
-searchInput.value = new URLSearchParams(window.location.search).get("search") ?? "";
+const filters = {
+  budget: "any",
+  amenities: new Set(),
+  gender: "any",
+  status: "any",
+};
+searchInput.value =
+  new URLSearchParams(window.location.search).get("search") ?? "";
 
 function renderSection(container, listings, emptyMessage) {
   container.replaceChildren();
@@ -30,7 +36,9 @@ function renderSection(container, listings, emptyMessage) {
     container.append(empty);
     return;
   }
-  listings.forEach((property) => container.append(createPropertyCard(property, true)));
+  listings.forEach((property) =>
+    container.append(createPropertyCard(property, true)),
+  );
 }
 
 function updateListings() {
@@ -54,17 +62,32 @@ function updateListings() {
       resultsTitle.textContent = "Result (No properties found)";
     } else {
       const propertyLabel = sorted.length === 1 ? "Property" : "Properties";
-      resultsTitle.textContent = "Results (" + sorted.length + " " + propertyLabel + " found)";
+      resultsTitle.textContent =
+        "Results (" + sorted.length + " " + propertyLabel + " found)";
     }
-    renderSection(resultsRail, sorted, "No properties match your search and filters.");
+    renderSection(
+      resultsRail,
+      sorted,
+      "No properties match your search and filters.",
+    );
     return;
   }
 
-  renderSection(featuredRail, sorted.filter((property) => property.isFeatured), "No featured properties are available.");
-  renderSection(nearRail, sorted.filter((property) => property.location.address === "Ampayon"), "No nearby properties are available.");
+  renderSection(
+    featuredRail,
+    sorted.filter((property) => property.isFeatured),
+    "No featured properties are available.",
+  );
+  renderSection(
+    nearRail,
+    sorted.filter((property) => property.location.address === "Ampayon"),
+    "No nearby properties are available.",
+  );
 }
 
-document.querySelector("#explore-search-form").addEventListener("submit", (event) => event.preventDefault());
+document
+  .querySelector("#explore-search-form")
+  .addEventListener("submit", (event) => event.preventDefault());
 searchInput.addEventListener("input", updateListings);
 sortSelect.addEventListener("change", updateListings);
 
@@ -72,12 +95,19 @@ document.querySelectorAll("[data-filter]").forEach((button) => {
   button.addEventListener("click", () => {
     const { filter, value } = button.dataset;
     if (filter === "amenity") {
-      filters.amenities.has(value) ? filters.amenities.delete(value) : filters.amenities.add(value);
+      filters.amenities.has(value)
+        ? filters.amenities.delete(value)
+        : filters.amenities.add(value);
     } else {
       filters[filter] = value;
-      document.querySelectorAll(`[data-filter="${filter}"]`).forEach((option) => option.setAttribute("aria-pressed", String(option === button)));
+      document
+        .querySelectorAll(`[data-filter="${filter}"]`)
+        .forEach((option) =>
+          option.setAttribute("aria-pressed", String(option === button)),
+        );
     }
-    if (filter === "amenity") button.setAttribute("aria-pressed", String(filters.amenities.has(value)));
+    if (filter === "amenity")
+      button.setAttribute("aria-pressed", String(filters.amenities.has(value)));
     updateListings();
   });
 });
@@ -90,7 +120,8 @@ document.querySelector("#clear-filters").addEventListener("click", () => {
   searchInput.value = "";
   sortSelect.value = "relevant";
   document.querySelectorAll("[data-filter]").forEach((button) => {
-    const selectedByDefault = button.dataset.value === "any" && button.dataset.filter !== "amenity";
+    const selectedByDefault =
+      button.dataset.value === "any" && button.dataset.filter !== "amenity";
     button.setAttribute("aria-pressed", String(selectedByDefault));
   });
   updateListings();
