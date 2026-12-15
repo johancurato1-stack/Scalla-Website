@@ -1,4 +1,21 @@
+# Dependencies
 node_modules/
+
+# Playwright generated test results and reports
 test-results/
 playwright-report/
+playwright/.cache/
+
+# Log files
+*.log
 debug.log
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
