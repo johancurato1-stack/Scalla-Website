@@ -5,19 +5,23 @@ export function initializeNavbar() {
 
   const underlineLinks = [
     ...navigation.querySelectorAll("a"),
-    ...document.querySelectorAll(".brand")
+    ...document.querySelectorAll(".brand"),
   ];
 
   underlineLinks.forEach((link) => {
     link.addEventListener("click", () => {
       const hasHoverPointer = window.matchMedia("(hover: hover)").matches;
       const destination = new URL(link.href, window.location.href);
-      const destinationPath = destination.pathname === "/" ? "/index.html" : destination.pathname;
+      const destinationPath =
+        destination.pathname === "/" ? "/index.html" : destination.pathname;
       const currentPath =
-        window.location.pathname === "/" ? "/index.html" : window.location.pathname;
+        window.location.pathname === "/"
+          ? "/index.html"
+          : window.location.pathname;
       const isCurrentPage = destinationPath === currentPath;
       const underlineIsAlreadyVisible =
-        link.matches(":focus-visible") || (hasHoverPointer && link.matches(":hover"));
+        link.matches(":focus-visible") ||
+        (hasHoverPointer && link.matches(":hover"));
       const isBrandLink = link.matches(".brand");
       const shouldSkipEntryAnimation =
         isCurrentPage || (!isBrandLink && underlineIsAlreadyVisible);
@@ -27,7 +31,7 @@ export function initializeNavbar() {
       try {
         sessionStorage.setItem(
           "scalla.navUnderlineTarget",
-          destination.pathname + destination.search
+          destination.pathname + destination.search,
         );
       } catch {
         // Keep navigation functional if session storage is unavailable.
