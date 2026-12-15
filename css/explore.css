@@ -125,6 +125,7 @@ body:has(.explore-layout) .property-rail-wrap {
   min-width: 0;
 }
 .explore-toolbar {
+  min-width: 0;
   min-height: 80px;
   padding: 12px 14px;
   display: flex;
@@ -137,7 +138,7 @@ body:has(.explore-layout) .property-rail-wrap {
   box-shadow: var(--shadow-soft);
 }
 .explore-search {
-  min-width: 180px;
+  min-width: 0;
   min-height: 52px;
   flex: 1;
   display: flex;
@@ -162,6 +163,7 @@ body:has(.explore-layout) .property-rail-wrap {
   font-size: 14px;
 }
 .sort-control {
+  min-width: 0;
   display: flex;
   align-items: center;
   gap: 14px;
@@ -233,6 +235,7 @@ body:has(.explore-layout) .property-rail-wrap {
   color: var(--color-muted);
   text-align: center;
 }
+
 @media (max-width: 1100px) {
   .explore-layout {
     grid-template-columns: 285px minmax(0, 1fr);
@@ -256,6 +259,32 @@ body:has(.explore-layout) .property-rail-wrap {
     row-gap: 18px;
   }
 }
+
+/* Tablet toolbar layout */
+@media (max-width: 900px) {
+  .explore-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .explore-search {
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .sort-control {
+    width: 100%;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .sort-control select {
+    min-width: 0;
+    width: 100%;
+    max-width: 260px;
+    flex: 1;
+    box-sizing: border-box;
+  }
+}
+
 @media (max-width: 760px) {
   .explore-layout {
     padding: 18px 18px 36px;
@@ -282,6 +311,7 @@ body:has(.explore-layout) .property-rail-wrap {
     gap: 7px;
   }
 }
+
 @media (max-width: 520px) {
   .listing-section .section-heading h2 {
     font-size: 24px;
