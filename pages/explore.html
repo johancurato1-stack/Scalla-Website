@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Search and compare demonstration boarding house listings in Butuan City.">
+  <title>Explore Boarding Houses | Scalla</title>
+  <script src="../js/components/navbar-entry.js"></script>
+  <style>
+    @view-transition {
+      navigation: auto;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      @view-transition {
+        navigation: none;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/home.css">
+  <link rel="stylesheet" href="../css/explore.css">
+  <script type="module" src="../js/pages/explore.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="Scalla home"><span class="brand-mark" aria-hidden="true"><span class="material-symbols-rounded icon" aria-hidden="true">home</span></span><span>Scalla</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation"><span class="visually-hidden">Toggle navigation</span><span class="material-symbols-rounded icon" aria-hidden="true">menu</span></button>
+    <nav id="primary-navigation" class="primary-navigation" aria-label="Main navigation"><a href="../index.html"><span class="nav-label">Home</span></a><a href="explore.html" aria-current="page"><span class="nav-label">Explore</span></a></nav>
+    <a class="login-link" href="#login" aria-label="Login placeholder"><span class="material-symbols-rounded icon" aria-hidden="true">person</span><span>Login</span></a>
+  </header>
+  <main class="explore-layout">
+    <aside class="filter-panel" aria-labelledby="filter-heading">
+      <div class="filter-panel__heading"><h1 id="filter-heading"><span class="material-symbols-rounded icon" aria-hidden="true">tune</span> Filters</h1><button id="clear-filters" type="button">Clear All</button></div>
+      <fieldset class="filter-group"><legend><span class="material-symbols-rounded icon" aria-hidden="true">payments</span> Budget Range (per month)</legend>
+        <div class="filter-options filter-options--budget">
+          <button type="button" data-filter="budget" data-value="any" aria-pressed="true">Any</button>
+          <button type="button" data-filter="budget" data-value="1500-3000" aria-pressed="false">₱ 1,500 - ₱ 3,000</button>
+          <button type="button" data-filter="budget" data-value="3000-5000" aria-pressed="false">₱ 3,000 - ₱ 5,000</button>
+          <button type="button" data-filter="budget" data-value="5000+" aria-pressed="false">₱ 5,000 +</button>
+        </div>
+      </fieldset>
+      <fieldset class="filter-group"><legend><span class="material-symbols-rounded icon" aria-hidden="true">category</span> Amenities</legend>
+        <div class="filter-options filter-options--amenities">
+          <button type="button" data-filter="amenity" data-value="Wi-Fi" aria-pressed="false"><span class="material-symbols-rounded icon" aria-hidden="true">wifi</span> Wi-Fi</button>
+          <button type="button" data-filter="amenity" data-value="Aircon" aria-pressed="false"><span class="material-symbols-rounded icon" aria-hidden="true">ac_unit</span> Aircon</button>
+          <button type="button" data-filter="amenity" data-value="Own CR" aria-pressed="false"><span class="material-symbols-rounded icon" aria-hidden="true">shower</span> Own CR</button>
+          <button type="button" data-filter="amenity" data-value="Kitchen" aria-pressed="false"><span class="material-symbols-rounded icon" aria-hidden="true">cooking</span> Kitchen</button>
+          <button type="button" data-filter="amenity" data-value="Laundry" aria-pressed="false"><span class="material-symbols-rounded icon" aria-hidden="true">local_laundry_service</span> Laundry</button>
+          <button type="button" data-filter="amenity" data-value="Study" aria-pressed="false"><span class="material-symbols-rounded icon" aria-hidden="true">menu_book</span> Study</button>
+          <button type="button" data-filter="amenity" data-value="Desk" aria-pressed="false"><span class="material-symbols-rounded icon" aria-hidden="true">desk</span> Desk</button>
+          <button type="button" data-filter="amenity" data-value="Cabinet" aria-pressed="false"><span class="material-symbols-rounded icon" aria-hidden="true">inventory_2</span> Cabinet</button>
+          <button type="button" data-filter="amenity" data-value="CCTV" aria-pressed="false"><span class="material-symbols-rounded icon" aria-hidden="true">videocam</span> CCTV</button>
+          <button type="button" data-filter="amenity" data-value="Security" aria-pressed="false"><span class="material-symbols-rounded icon" aria-hidden="true">security</span> Security</button>
+          <button type="button" data-filter="amenity" data-value="Parking" aria-pressed="false"><span class="material-symbols-rounded icon" aria-hidden="true">local_parking</span> Parking</button>
+        </div>
+      </fieldset>
+      <fieldset class="filter-group"><legend><span class="material-symbols-rounded icon" aria-hidden="true">groups</span> Gender Preference</legend>
+        <div class="filter-options"><button type="button" data-filter="gender" data-value="male" aria-pressed="false">Male</button><button type="button" data-filter="gender" data-value="female" aria-pressed="false">Female</button><button type="button" data-filter="gender" data-value="mixed" aria-pressed="false">Mixed</button><button type="button" data-filter="gender" data-value="any" aria-pressed="true">Any</button></div>
+      </fieldset>
+      <fieldset class="filter-group"><legend><span class="material-symbols-rounded icon" aria-hidden="true">home</span> Status</legend>
+        <div class="filter-options"><button type="button" data-filter="status" data-value="any" aria-pressed="true">Any</button><button type="button" data-filter="status" data-value="available" aria-pressed="false">Available</button><button type="button" data-filter="status" data-value="occupied" aria-pressed="false">Occupied</button></div>
+      </fieldset>
+    </aside>
+    <div class="explore-content">
+      <form class="explore-toolbar" id="explore-search-form" role="search">
+        <label class="explore-search"><span class="material-symbols-rounded icon" aria-hidden="true">search</span><span class="visually-hidden">Search listings</span><input id="explore-search" type="search" placeholder="Search by location, school, or boarding house name..."></label>
+        <label class="sort-control" for="sort-properties"><span class="material-symbols-rounded icon" aria-hidden="true">swap_vert</span> Sort by:
+          <select id="sort-properties" name="sort">
+            <option value="relevant">Most Relevant</option><option value="featured">Featured</option><option value="price-low">Price: Low to High</option><option value="price-high">Price: High to Low</option><option value="views">Most Viewed</option><option value="saves">Most Saved</option><option value="hearts">Most Liked</option>
+          </select>
+        </label>
+      </form>
+      <section class="listing-section" aria-labelledby="featured-title"><div class="section-heading"><h2 id="featured-title">Featured Properties</h2><a href="#featured-properties">See All <span class="material-symbols-rounded icon" aria-hidden="true">arrow_forward</span></a></div><div class="property-rail-wrap"><div class="property-rail" id="featured-properties"></div></div></section>
+      <section class="listing-section" aria-labelledby="near-title"><div class="section-heading"><h2 id="near-title">Near You</h2><a href="#near-properties">See All <span class="material-symbols-rounded icon" aria-hidden="true">arrow_forward</span></a></div><div class="property-rail-wrap"><div class="property-rail" id="near-properties"></div></div></section>
+      <section class="listing-section" id="results-section" aria-labelledby="results-title" hidden><div class="section-heading"><h2 id="results-title" aria-live="polite">Results</h2></div><div class="property-rail-wrap"><div class="property-rail" id="results-properties"></div></div></section>
+    </div>
+  </main>
+</body>
+</html>

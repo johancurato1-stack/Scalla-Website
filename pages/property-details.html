@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Property details for a Scalla demonstration listing.">
+  <title>Property Details | Scalla</title>
+  <script src="../js/components/navbar-entry.js"></script>
+  <style>
+    @view-transition {
+      navigation: auto;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      @view-transition {
+        navigation: none;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/home.css">
+  <link rel="stylesheet" href="../css/property-details.css">
+  <script type="module" src="../js/pages/property-details.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="Scalla home"><span class="brand-mark" aria-hidden="true"><span class="material-symbols-rounded icon" aria-hidden="true">home</span></span><span>Scalla</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation"><span class="visually-hidden">Toggle navigation</span><span class="material-symbols-rounded icon" aria-hidden="true">menu</span></button>
+    <nav id="primary-navigation" class="primary-navigation" aria-label="Main navigation"><a href="../index.html"><span class="nav-label">Home</span></a><a href="explore.html"><span class="nav-label">Explore</span></a></nav>
+    <a class="login-link" href="#login" aria-label="Login placeholder"><span class="material-symbols-rounded icon" aria-hidden="true">person</span><span>Login</span></a>
+  </header>
+  <main class="details-layout" id="property-result" aria-live="polite">
+    <h1>Loading property…</h1>
+  </main>
+</body>
+</html>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" role="img" aria-labelledby="title desc">
+  <title id="title">Sample boarding house image placeholder</title>
+  <desc id="desc">A simple illustration used until demonstration property photos are added.</desc>
+  <rect width="800" height="460" fill="#e9e8fb"/>
+  <path d="M0 338h800v122H0z" fill="#d8d7ee"/>
+  <path d="M186 336V162l214-92 214 92v174" fill="#fff" stroke="#5145ed" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M152 170 400 56l248 114" fill="none" stroke="#5145ed" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M250 222h96v114h-96zm204 0h96v72h-96z" fill="#c8c6f5" stroke="#5145ed" stroke-width="8"/>
+  <path d="M370 260h60v76h-60z" fill="#5145ed"/>
+</svg>

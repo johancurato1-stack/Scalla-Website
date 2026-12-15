@@ -1,0 +1,168 @@
+@font-face {
+  font-family: "Material Symbols Rounded";
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url("../assets/fonts/material-symbols-rounded.woff2") format("woff2");
+}
+
+:root {
+  color-scheme: light;
+  --color-ink: #211e4b;
+  --color-muted: #696969;
+  --color-primary: #5145ed;
+  --color-primary-dark: #4035d2;
+  --color-lavender: #e9e8fb;
+  --color-page: #f6f8fb;
+  --color-surface: #ffffff;
+  --color-border: #dedede;
+  --color-available: #16c94b;
+  --color-occupied: #df2525;
+  --shadow-card: 0 2px 8px rgb(25 25 35 / 22%);
+  --shadow-soft: 0 2px 8px rgb(25 25 35 / 16%);
+  --radius-small: 10px;
+  --radius-card: 22px;
+  --radius-pill: 999px;
+  --content-width: 1598px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+}
+
+/* Keep the shared navbar as its own stable cross-document snapshot. */
+.site-header {
+  view-transition-name: site-header;
+}
+
+::view-transition-group(site-header) {
+  animation: none;
+}
+
+main {
+  view-transition-name: main-content;
+}
+
+/* Disable the browser's default geometry interpolation for the named content group. */
+::view-transition-group(main-content) {
+  animation: none;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+
+::view-transition-old(main-content) {
+  animation: 200ms ease-in-out both page-fade-out;
+}
+
+::view-transition-new(main-content) {
+  animation: 200ms ease-in-out both page-fade-in;
+}
+
+@keyframes page-fade-out {
+  to { opacity: 0; }
+}
+
+@keyframes page-fade-in {
+  from { opacity: 0; }
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  color: var(--color-ink);
+  background: var(--color-page);
+  line-height: 1.5;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button,
+a,
+input,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid rgb(81 69 237 / 48%);
+  outline-offset: 3px;
+}
+
+img {
+  max-width: 100%;
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  font-family: "Material Symbols Rounded";
+  font-size: 24px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: normal;
+  white-space: nowrap;
+  direction: ltr;
+  font-feature-settings: "liga";
+  font-variation-settings: "FILL" 1, "wght" 500, "GRAD" 0, "opsz" 24;
+  -webkit-font-smoothing: antialiased;
+}
+
+.icon--small { font-size: 16px; }
+.icon--medium { font-size: 20px; }
+.icon--large { font-size: 30px; }
+.icon--xlarge { font-size: 36px; }
+
+.material-symbols-rounded {
+  user-select: none;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

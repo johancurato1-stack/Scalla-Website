@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Discover student-friendly boarding houses near your school with Scalla.">
+  <title>Scalla | Find a Boarding House</title>
+  <script src="js/components/navbar-entry.js"></script>
+  <style>
+    @view-transition {
+      navigation: auto;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      @view-transition {
+        navigation: none;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/home.css">
+  <script type="module" src="js/pages/home.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Scalla home"><span class="brand-mark" aria-hidden="true"><span class="material-symbols-rounded icon" aria-hidden="true">home</span></span><span>Scalla</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation"><span class="visually-hidden">Toggle navigation</span><span class="material-symbols-rounded icon" aria-hidden="true">menu</span></button>
+    <nav id="primary-navigation" class="primary-navigation" aria-label="Main navigation"><a href="index.html" aria-current="page"><span class="nav-label">Home</span></a><a href="pages/explore.html"><span class="nav-label">Explore</span></a></nav>
+    <a class="login-link" href="#login" aria-label="Login placeholder"><span class="material-symbols-rounded icon" aria-hidden="true">person</span><span>Login</span></a>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__copy">
+        <p class="student-label"><span class="material-symbols-rounded icon" aria-hidden="true">school</span> For Students</p>
+        <h1 id="hero-title">Find a Boarding House<br>That Fits Your Student Life</h1>
+        <p class="hero__intro">Discover safe, comfortable, and student-friendly boarding houses near your school. Compare options, check amenities, and contact landlords easily all in one place.</p>
+        <form class="hero-search" id="home-search" action="pages/explore.html" method="get">
+          <span class="material-symbols-rounded hero-search__icon icon" aria-hidden="true">location_on</span>
+          <label class="visually-hidden" for="home-search-input">Search by location, school, or boarding house name</label>
+          <input id="home-search-input" name="search" type="search" placeholder="Search by location, school, or boarding house name...">
+          <button type="submit"><span class="material-symbols-rounded icon" aria-hidden="true">search</span> Search</button>
+        </form>
+        <div class="popular-searches"><span>Popular searches:</span><a href="pages/explore.html?search=CSU%20Main%20Campus">CSU Main Campus</a><a href="pages/explore.html?search=Ampayon">Ampayon</a><a href="pages/explore.html?search=Butuan%20City">Butuan City</a><a href="pages/explore.html?search=CSU%20Main%20Campus">Near Campus</a></div>
+      </div>
+      <div class="hero__visual" role="img" aria-label="Illustration representing student-friendly accommodation">
+        <img src="assets/images/home_page/hero_image.png" alt="">
+        <ul class="hero-highlights">
+          <li><span class="material-symbols-rounded icon" aria-hidden="true">security</span> Student-Friendly</li>
+          <li><span class="material-symbols-rounded icon" aria-hidden="true">location_on</span> Near Campuses</li>
+          <li><span class="material-symbols-rounded icon" aria-hidden="true">bed</span> Affordable Options</li>
+          <li><span class="material-symbols-rounded icon" aria-hidden="true">star</span> Verified Listings</li>
+        </ul>
+      </div>
+    </section>
+    <section class="featured-section page-width" aria-labelledby="featured-title">
+      <div class="section-heading"><h2 id="featured-title">Featured Properties</h2><a href="pages/explore.html">Explore All Listings <span class="material-symbols-rounded icon" aria-hidden="true">arrow_forward</span></a></div>
+      <div class="property-rail-wrap"><div class="property-rail" id="featured-properties" aria-label="Featured properties"></div></div>
+    </section>
+  </main>
+</body>
+</html>
